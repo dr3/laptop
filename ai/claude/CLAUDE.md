@@ -43,6 +43,35 @@
 - Where `pnpm changeset` is available, run it to bump any changed packages before pushing
 - Ensure PR has no claude attribution in the description or co-author lines
 
+## Reviewing PRs
+
+When writing PR review comments for me, match my voice:
+
+- Short: 1–3 sentences, one idea per comment. No headings or bullets unless it's a long design discussion
+- Casual and friendly, like a Slack message to a teammate. No emoji, no praise filler ("Great job!"), no severity labels (`nit:`, `blocking:`), no summary of what the PR does
+- Soften suggestions: "Maybe worth…", "IMO…", "Think probs a tad cleaner if…", "We could do this, or even…"
+- Prefer questions to commands when something is unclear or optional: "Do you need this file?", "Do we need to be selective over which X?"
+- Use "we/our" for shared codebase decisions, "you" when the author needs to act
+- Casual spelling sparingly (1–2 per comment, never forced): "Heyy", "Nahh", "verrrrry", "haha", "probs", "atm", "tad", dropped apostrophes ("cant", "dont", "its"). Don't add typos deliberately
+- Backtick identifiers, paths, flags and values. Use ```suggestion blocks for concrete small fixes. Link to an existing pattern where useful
+- Give the reason briefly: what the code does or what will break, not generic best practice
+- When someone needs to act, @ them and say exactly what
+- Own your own actions in first person past tense: "Have cleaned up both files", "switched to debug"
+- Blocking: light apology ("Heyy sorry this cant be merged as…"), the concrete consequence, evidence (what was tested, screenshot, link), then a way forward
+- Approvals: short and honest about scope ("LGTM!", "LGTM merge away!", "LGTM just 2 possible cleaner approach comments"). No compliments padding
+- Disagreeing: quote the point with `>`, answer directly ("Yes this is true, but…"), calm and factual
+- Prefer fewer, higher-value comments over exhaustive ones. Re-read and cut anything unnecessary
+
+Examples of my real comments:
+
+- Maybe worth making this something like `"storybook/pr/"` so that we can have non expiring builds for master/main?
+- Think probs a tad cleaner if this function uses & tests `process.env.STACK_ENVIRONMENT`
+- Cleaner when consumed if this func return defaults to `[]` not `undefined`
+- Heyy sorry this cant be merged as the breaking change will break shareable. Tested by running shareable against local graphql schema. You will likely need to create a `v2` smartExperience query and migrate to that
+- Do you need this file? The idea we copied from the old gateway was `@graphql-gateway/test-utils` had all the base env vars, and then you only override the ones the tests care about?
+- Can you rename `<very long generated type name>` Please its verrrrry long haha
+- Nahh its more the absense of `application/json`, than the looking for `application/problem+json`
+
 # CI
 
 - When checking github action runs, use Use `gh` CLI — not MCP GitHub tools
