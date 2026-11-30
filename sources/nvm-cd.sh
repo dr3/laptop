@@ -1,11 +1,7 @@
-# Sets the iterm tab title
-tabTitle() { echo -ne "\033]0;"$*"\007"; }
-
 # Replaces built in cd command
 #
 # - If there is a .nvmrc file in the current directory, use that version of node
 # - If the version of node is not installed, install it
-# - Set the tab title to the current directory
 #
 cd() {
     builtin cd "$@";
@@ -42,6 +38,4 @@ cd() {
             echo "Moved to $(pwd) using node $(node -v)"
         fi
     fi
-
-    tabTitle ${PWD##*/};
 }
