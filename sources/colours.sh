@@ -13,7 +13,9 @@ dark() {
 #
 # Instals my iTerm2 profile
 #
-cat ~/dev/laptop/files/iterm-dynamic.json > ~/Library/Application\ Support/iTerm2/DynamicProfiles/drew.json
+# Only copy when changed, as iTerm reloads the profile into every open tab on write, resetting their titles
+cmp -s ~/dev/laptop/files/iterm-dynamic.json ~/Library/Application\ Support/iTerm2/DynamicProfiles/drew.json \
+  || cat ~/dev/laptop/files/iterm-dynamic.json > ~/Library/Application\ Support/iTerm2/DynamicProfiles/drew.json
 
 
 #
