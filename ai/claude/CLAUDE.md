@@ -80,3 +80,8 @@ Examples of my real comments:
     - Use `HYDRA_TEAMCITY_TOKEN` for hydra teamcity
     - Use `VULCAN_TEAMCITY_TOKEN` for vulcan teamcity
 - If you need to retrigger a build, push an empty commit with `git commit --allow-empty -m "chore: retrigger build"` and then push it to the branch.
+
+# New Relic
+
+- Always access New Relic via its API directly (NerdGraph/REST with `curl`) — never use connectors or MCPs
+- Use the API keys already exported in `~/.bashrc`: `NEW_RELIC_PROD`, `NEW_RELIC_STG`
