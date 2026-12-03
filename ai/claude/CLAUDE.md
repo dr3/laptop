@@ -85,3 +85,7 @@ Examples of my real comments:
 
 - Always access New Relic via its API directly (NerdGraph/REST with `curl`) — never use connectors or MCPs
 - Use the API keys already exported in `~/.bashrc`: `NEW_RELIC_PROD`, `NEW_RELIC_STG`
+
+# Spacelift
+
+- Before accessing Spacelift, ask me to run `spacectl profile login` myself, then use that profile for auth
